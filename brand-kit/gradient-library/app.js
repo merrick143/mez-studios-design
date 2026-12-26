@@ -20,6 +20,8 @@ const exportNode = document.querySelector("#export-decision");
 let catalogue;
 let manifest;
 let assignments;
+// Olli named this one AI Ads Factory on 26 December 2026. The approved record keeps the old name.
+const RENAMED = { "ai-ads-system": "AI Ads Factory" };
 let approval;
 let renderer;
 let selectedId = "MZ-G01";
@@ -180,6 +182,7 @@ async function initialise() {
   const responses = await Promise.all([fetch(CATALOGUE_URL), fetch(MANIFEST_URL), fetch(ASSIGNMENTS_URL), fetch(APPROVAL_URL)]);
   if (responses.some((response) => !response.ok)) throw new Error("Gradient library data failed to load");
   [catalogue, manifest, assignments, approval] = await Promise.all(responses.map((response) => response.json()));
+  assignments.products.forEach((row) => { row.name = RENAMED[row.slug] ?? row.name; });
   renderMetrics();
   renderCatalogue();
   applyFilters();

@@ -61,7 +61,7 @@ A recipe is one small file in `recipes/`:
 
 - `blobs` are soft shapes, painted in order, so the last one is on top.
 - `at` is the middle and `size` is the width and height, as a percentage of the picture. `turn` is in degrees.
-- `soft`: 0 is a hard edge, 100 is a full fade.
+- `soft`: 5 is a crisp edge, 100 is a full fade.
 - `flow` bends the shapes. `clean` keeps blends from going grey.
 - `replaces` names the original (an MZ-G ID) that the recipe redraws. New gradients leave it out.
 
@@ -80,6 +80,8 @@ A recipe is one small file in `recipes/`:
 | Which gradient belongs to which product, and its name | `../registry/products.json` |
 | How a gradient is drawn | `recipes/` |
 | The pattern and colours the website uses now | `engine/website-colours.js` |
+
+AI Ads Factory is still called AI Ads System in the register. The page shows the new name, set in `page/names.js`, until the register changes.
 
 `reference/website/` holds copies of the website's current pattern pictures. The check uses them to prove the patterns still draw the same.
 
