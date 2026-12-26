@@ -3,12 +3,9 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
-  "functions": {
-    "api/gradient-maker.py": {
-      "maxDuration": 30,
-      "excludeFiles": "{.venv,node_modules,reviews,play-orb,directory-previews,brand-kit/{workspace,assets,history,releases,references,golden,components,expressions,foundations,channels}}/**"
-    }
-  },
+  "redirects": [
+    { "source": "/brand-kit/gradient-maker/:path*", "destination": "/brand-kit/gradients/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

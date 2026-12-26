@@ -40,31 +40,16 @@ To import a reviewed set of correctly named source masters:
 
 Never import screenshots, WebP fallbacks, or rendered cores as source masters.
 
-## Create a research candidate
+## Draw or create a gradient
 
-The public maker at `https://design.mez.studio/brand-kit/gradient-maker/` supports editable palettes and original-image upload with private browser drafts and ZIP downloads. Public drafts have UUID-based labels and do not allocate canonical MZ-G IDs. Read `brand-kit/gradient-maker/README.md` for storage, upload limits and the stateless API.
+`brand-kit/gradients/` draws every gradient and pattern from a short recipe, at any size. Read `brand-kit/gradients/README.md` first. It covers the page, the commands, the recipe format and the checks.
 
-For the local file-based workflow:
+- In a browser: `https://design.mez.studio/brand-kit/gradients/`, or `/brand-kit/gradients/` on the local server. Start from a few colours or a picture, adjust it, see it on cards and heroes, then download the files.
+- From the command line, inside `brand-kit/gradients/` after `npm ci`: `node cli.js new "working-name" colours=#1B1464,#5B2BD9,#F7A8FF`.
 
-```bash
-.venv/bin/python brand-kit/server.py --port 8914
-```
+Run `node cli.js check` after changing the engine or a recipe. Recipes are drawings of the originals. `gradient-library/source-masters/*.png` stays the colour and extraction authority, and `registry/products.json` stays the authority for which gradient belongs to which product. A new recipe is research until Olli approves it. It gets no MZ-G ID and no product by itself.
 
-Open `/brand-kit/gradient-maker/`. Compose a research palette with colour positions, strength, softness, flow and a seed, or upload a square original PNG/JPEG of 512–4096px. Both routes produce a source PNG and use the unchanged extractor and renderer. The maker allocates provisional IDs, retains source/original/recipe evidence, saves immutable versions, and supports comparison, review notes and portable ZIP exports. Output stays under the gitignored `brand-kit/workspace/gradient-maker/` directory.
-
-Read `brand-kit/gradient-maker/README.md` for the API, CLI, reproducibility and validation contract. Run `.venv/bin/python brand-kit/gradient-maker/test_engine.py` after modifying that workflow. Use a separate free port when an existing server belongs to another task.
-
-For agent-driven generation:
-
-```bash
-.venv/bin/python brand-kit/gradient-maker/cli.py \
-  --recipe /absolute/path/to/recipe.json --name "Working candidate name"
-# Or use --source /absolute/path/to/original.png instead of --recipe.
-```
-
-Authored colours are inputs to a source-image recipe; extracted anchors still come only from the resulting PNG. Starter palettes are research, not approved brand colours. Shortlisting is a local preference and never a promotion or product assignment. Reconcile provisional IDs with the current source library before a separately approved import.
-
-The original upload workflow remains at `/brand-kit/legacy.html`; its `source-pack/living-core/candidate.py` outputs use `brand-kit/workspace/candidates/`. Prefer the maker for new work because it retains the source and recipe/original upload.
+The original upload workflow remains at `/brand-kit/legacy.html`; its `source-pack/living-core/candidate.py` outputs use `brand-kit/workspace/candidates/`. Use it when a new source PNG needs the extractor and the Living Core renderer.
 
 Candidate generation must not edit `registry/`, `governance/`, `gradient-library/assignments.json`, or a release. Promotion requires an explicit human select/edit/reject record followed by a separate canonical update.
 
