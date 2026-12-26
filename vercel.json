@@ -4,7 +4,8 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/brand-kit/gradient-maker/:path*", "destination": "/brand-kit/gradients/", "permanent": false }
+    { "source": "/brand-kit/gradient-maker", "destination": "/brand-kit/gradients/", "permanent": false },
+    { "source": "/brand-kit/gradient-maker/(.*)", "destination": "/brand-kit/gradients/", "permanent": false }
   ],
   "headers": [
     {
