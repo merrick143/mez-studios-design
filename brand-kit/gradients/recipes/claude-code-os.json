@@ -1,0 +1,30 @@
+{
+  "name": "claude-code-os",
+  "replaces": "MZ-G15",
+  "colours": {
+    "deepTeal": "#02837A",
+    "aqua": "#53FFF4",
+    "pear": "#B8D684",
+    "moss": "#6C975A",
+    "yellow": "#FBE066",
+    "jade": "#2BB588",
+    "mist": "#CCE7EC",
+    "teal": "#029F96"
+  },
+  "background": "deepTeal",
+  "blobs": [
+    { "colour": "aqua", "at": [33.7, 55.1], "size": [30, 60.9], "turn": 10, "soft": 66 },
+    { "colour": "pear", "at": [101.3, 126.2], "size": [42.8, 183.6], "turn": -8, "soft": 69 },
+    { "colour": "moss", "at": [7, 82.4], "size": [46.2, 85.6], "turn": 26, "soft": 83 },
+    { "colour": "yellow", "at": [57.9, 69.4], "size": [111.2, 51.3], "turn": -22, "soft": 100 },
+    { "colour": "jade", "at": [60.2, 81.5], "size": [88.2, 58.1], "turn": 86, "soft": 47 },
+    { "colour": "aqua", "at": [51.4, 41.4], "size": [39.2, 32.2], "turn": -38, "soft": 84 },
+    { "colour": "mist", "at": [137.1, -40], "size": [63, 157.9], "turn": 52, "soft": 100 },
+    { "colour": "teal", "at": [60.8, 70], "size": [29.6, 48.2], "turn": -48, "soft": 100 },
+    { "colour": "teal", "at": [58.6, 86.7], "size": [40.7, 34.9], "turn": 46, "soft": 78 }
+  ],
+  "flow": 0,
+  "clean": 40,
+  "grain": { "amount": 35, "size": 1 },
+  "seed": 15
+}

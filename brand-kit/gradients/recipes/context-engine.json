@@ -1,0 +1,28 @@
+{
+  "name": "context-engine",
+  "replaces": "MZ-G12",
+  "colours": {
+    "purple": "#56158B",
+    "royal": "#2022C0",
+    "lilac": "#926BFF",
+    "coral": "#FF9F88",
+    "mauve": "#8C409B",
+    "rose": "#B94883",
+    "indigo": "#3D18A3"
+  },
+  "background": "purple",
+  "blobs": [
+    { "colour": "royal", "at": [41, 91.4], "size": [35.9, 65.8], "turn": 48, "soft": 100 },
+    { "colour": "lilac", "at": [60.3, -8.6], "size": [36.5, 114], "turn": -12, "soft": 98 },
+    { "colour": "coral", "at": [36.7, 6.8], "size": [114.4, 119.8], "turn": 23, "soft": 33 },
+    { "colour": "mauve", "at": [18.5, 72.6], "size": [42.7, 53.2], "turn": 24, "soft": 83 },
+    { "colour": "royal", "at": [-12.6, 83.5], "size": [81.2, 137.5], "turn": -72, "soft": 33 },
+    { "colour": "rose", "at": [-28.6, 42.7], "size": [63.7, 95.2], "turn": 22, "soft": 89 },
+    { "colour": "indigo", "at": [88.1, 94], "size": [51.3, 31.4], "turn": -80, "soft": 100 },
+    { "colour": "mauve", "at": [-15.6, 118.1], "size": [51.5, 31.6], "turn": -25, "soft": 98 }
+  ],
+  "flow": 0,
+  "clean": 50,
+  "grain": { "amount": 35, "size": 1 },
+  "seed": 12
+}

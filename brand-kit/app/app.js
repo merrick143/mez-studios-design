@@ -199,8 +199,8 @@ function renderSidebar() {
     </section>
     <section class="zone">
       <div class="zone__head"><span class="zone__label">Tools</span></div>
-      <a class="navlink" href="../gradient-maker/" target="_blank" rel="noopener noreferrer"><span>Gradient maker ↗</span></a>
-      <a class="navlink" href="../gradient-library/" target="_blank" rel="noopener noreferrer"><span>All gradients ↗</span></a>
+      <a class="navlink" href="../gradients/" target="_blank" rel="noopener noreferrer"><span>Gradients ↗</span></a>
+      <a class="navlink" href="../gradient-library/" target="_blank" rel="noopener noreferrer"><span>Original gradients ↗</span></a>
     </section>
     ${zoneHtml}
     <p class="gen-note">registry generated ${esc(String(state.registry.generatedAt ?? '').slice(0, 16).replace('T', ' '))} ·

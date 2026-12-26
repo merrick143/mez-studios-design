@@ -90,6 +90,8 @@ python3 brand-kit/scripts/verify_release.py --release brand-kit/releases/0.1.0-a
 
 Run task-specific visual and responsive checks in addition to these mechanical checks.
 
+After changing anything in `brand-kit/gradients/`, also run `npm ci` and `node cli.js check` in that folder.
+
 ## Shared skills
 
 The canonical skill source is `brand-kit/skills/`. Tool discovery locations are symlinks:

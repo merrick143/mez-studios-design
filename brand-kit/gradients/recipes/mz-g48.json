@@ -1,0 +1,30 @@
+{
+  "name": "mz-g48",
+  "replaces": "MZ-G48",
+  "colours": {
+    "deep-green": "#0A3C27",
+    "green": "#0A7D4D",
+    "deep-violet": "#413F5D",
+    "green-2": "#3FCE59",
+    "deep-cyan": "#164653",
+    "deep-magenta": "#623859",
+    "violet": "#6A6390",
+    "green-3": "#07BB7E"
+  },
+  "background": "deep-green",
+  "blobs": [
+    { "colour": "violet", "at": [46, 82.2], "size": [32.5, 37.7], "turn": 42, "soft": 100 },
+    { "colour": "green", "at": [51.4, 31.5], "size": [80, 48.2], "turn": -3, "soft": 100 },
+    { "colour": "deep-violet", "at": [73.2, 19.7], "size": [82.7, 70], "turn": 48, "soft": 100 },
+    { "colour": "green-2", "at": [51.3, 45], "size": [37.7, 61.3], "turn": 16, "soft": 100 },
+    { "colour": "deep-cyan", "at": [64.4, 1], "size": [26, 78.1], "turn": 38, "soft": 100 },
+    { "colour": "deep-magenta", "at": [71.8, 12.7], "size": [45.8, 26.2], "turn": 8, "soft": 100 },
+    { "colour": "violet", "at": [69.5, 25.6], "size": [47, 37.2], "turn": 8, "soft": 100 },
+    { "colour": "green-3", "at": [49.2, 62.4], "size": [72.5, 75.3], "turn": 56, "soft": 100 },
+    { "colour": "deep-violet", "at": [46.6, 140], "size": [82.7, 93.3], "turn": -13, "soft": 100 }
+  ],
+  "flow": 0,
+  "clean": 15,
+  "grain": { "amount": 35, "size": 1 },
+  "seed": 48
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ads-factory",
+  "replaces": "MZ-G06",
+  "colours": {
+    "orchid": "#D85FE8",
+    "indigo": "#3A00B0",
+    "mint": "#6AFFEA",
+    "magenta": "#E553E0",
+    "blush": "#FAD7F8",
+    "lavender": "#9274FF",
+    "powder": "#90D9EE",
+    "purple": "#6423B8"
+  },
+  "background": "orchid",
+  "blobs": [
+    { "colour": "indigo", "at": [2.7, 2.6], "size": [65.9, 173.7], "turn": -24, "soft": 55 },
+    { "colour": "mint", "at": [90.9, 62.4], "size": [89.7, 72.1], "turn": 73, "soft": 46 },
+    { "colour": "magenta", "at": [41.5, 75.6], "size": [47.6, 53.1], "turn": 30, "soft": 100 },
+    { "colour": "blush", "at": [117, -12.6], "size": [52.3, 126.7], "turn": 68, "soft": 67 },
+    { "colour": "lavender", "at": [-2.4, 11.1], "size": [61.1, 43.4], "turn": 41, "soft": 68 },
+    { "colour": "lavender", "at": [-3, 10.1], "size": [57.4, 27.7], "turn": 33, "soft": 55 },
+    { "colour": "powder", "at": [46.3, 126.6], "size": [58.1, 104.3], "turn": 12, "soft": 100 },
+    { "colour": "magenta", "at": [6.8, 133.2], "size": [106.8, 109], "turn": 41, "soft": 94 },
+    { "colour": "purple", "at": [-40, 95.8], "size": [126.8, 56.6], "turn": -7, "soft": 100 }
+  ],
+  "flow": 0,
+  "clean": 25,
+  "grain": { "amount": 35, "size": 1 },
+  "seed": 6
+}

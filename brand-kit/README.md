@@ -19,6 +19,8 @@ The existing Claude Code work at `/play-orb/` is preserved untouched as the prot
 
 The complete source-PNG library and every approved expression live at `/brand-kit/gradient-library/`. Its generator preserves all 43 supplied IDs, flags duplicate visual sources and keeps product assignment decisions separate from palette extraction.
 
+The page and commands that draw gradients and patterns live at [`/brand-kit/gradients/`](gradients/README.md). Every gradient there is a short recipe, checked against its original in the library.
+
 `DEC-MIGRATION-SEQUENCE-001` is complete. The identity kernel, schemas, clean-clone proof, rollback path and two-phase authority handshake passed. Foundations, the product-expression suite, golden homepage, consumer proof and the production Figma library are the governed next work in this repository.
 
 The pre-cutover human gate is complete at [`product-architecture/`](product-architecture/). It records the literal five-product family, durable product IDs and approved MZ-G13/G12/G06/G15/G20 assignments under the Deep Mineral finish. There are no historical public-name aliases in the active architecture. `releases/0.1.0-alpha.1/` packages that identity kernel for clean-clone validation; it cannot transfer authority by itself.
@@ -72,6 +74,7 @@ brand-kit/
 │   └── living-core/
 ├── candidates/README.md          candidate contract
 ├── gradient-library/             43-ID source library, generator and expression board
+├── gradients/                    draws every gradient and pattern from recipes, page and commands
 ├── releases/0.1.0-alpha.1/       self-contained migration identity snapshot
 ├── scripts/
 │   ├── build_claude_catalogue.py reproducible benchmark adapter

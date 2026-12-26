@@ -1,0 +1,50 @@
+{
+  "name": "mz-g11",
+  "replaces": "MZ-G11",
+  "colours": {
+    "purple": "#732598",
+    "deep-violet": "#210272",
+    "deep-violet-2": "#360EA3",
+    "violet": "#A190FF",
+    "red": "#FFA089",
+    "purple-2": "#7D1E89",
+    "violet-2": "#927CE6",
+    "deep-blue": "#2321BC",
+    "magenta": "#8C2C7F",
+    "magenta-2": "#7F2772",
+    "pink": "#FF577B"
+  },
+  "background": "purple",
+  "blobs": [
+    { "colour": "pink", "at": [68.4, 19.7], "size": [22.2, 34.1], "turn": 4, "soft": 97 },
+    {
+      "colour": "deep-violet",
+      "at": [135.1, -37.2],
+      "size": [166.1, 57.9],
+      "turn": -23,
+      "soft": 100
+    },
+    {
+      "colour": "deep-violet-2",
+      "at": [134.5, 121.2],
+      "size": [156.7, 37.8],
+      "turn": 22,
+      "soft": 100
+    },
+    { "colour": "violet", "at": [81.9, 57.3], "size": [54, 44.8], "turn": -61, "soft": 98 },
+    { "colour": "red", "at": [96.1, 48.9], "size": [89.5, 69.1], "turn": -2, "soft": 35 },
+    { "colour": "red", "at": [23.5, 7.7], "size": [44.4, 106.2], "turn": 18, "soft": 28 },
+    { "colour": "red", "at": [66.5, 39.4], "size": [63.7, 43.8], "turn": -61, "soft": 50 },
+    { "colour": "purple-2", "at": [19, 28.8], "size": [48, 78.7], "turn": 8, "soft": 75 },
+    { "colour": "violet-2", "at": [41.8, 28.3], "size": [29.7, 44.7], "turn": 26, "soft": 100 },
+    { "colour": "deep-blue", "at": [18.3, 23.2], "size": [43.5, 25.8], "turn": -64, "soft": 55 },
+    { "colour": "violet-2", "at": [-35.9, 110.1], "size": [124.5, 68.1], "turn": -31, "soft": 100 },
+    { "colour": "magenta", "at": [33.6, 31.9], "size": [22.4, 40.9], "turn": 14, "soft": 100 },
+    { "colour": "magenta-2", "at": [48.5, -10.8], "size": [27.4, 62.2], "turn": 3, "soft": 100 },
+    { "colour": "deep-blue", "at": [-14.4, 22.3], "size": [76.4, 30.6], "turn": -12, "soft": 47 }
+  ],
+  "flow": 0,
+  "clean": 30,
+  "grain": { "amount": 35, "size": 1 },
+  "seed": 11
+}
