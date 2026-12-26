@@ -1,0 +1,17 @@
+{
+  "name": "mez-gradients",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Mez gradient system: one engine, 33 recipes, five patterns, a browser page and a command line.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gradients": "node cli.js",
+    "check": "node cli.js check"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

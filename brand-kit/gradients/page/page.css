@@ -1,0 +1,271 @@
+/* The page frame and the library. Colour comes only from the gradients. */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  color: var(--mz-text-primary);
+  background: var(--mz-canvas);
+  font: var(--mz-type-body-default-weight) var(--mz-type-body-default-size) /
+    var(--mz-type-body-default-leading) var(--mz-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+canvas,
+img {
+  display: block;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+}
+:is(a, button, input, select):focus-visible,
+.file:focus-within {
+  outline: var(--mz-focus-width) solid var(--mz-focus-ring);
+  outline-offset: var(--mz-focus-offset);
+}
+main:focus {
+  outline: none;
+}
+.sr,
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+  left: var(--mz-space-4);
+  z-index: 5;
+  padding: var(--mz-space-3) var(--mz-space-4);
+  color: var(--mz-text-primary);
+  background: var(--mz-surface-base);
+}
+.skip:focus {
+  top: var(--mz-space-4);
+}
+.top,
+main {
+  width: min(100% - var(--mz-page-gutter) * 2, var(--mz-content-wide));
+  margin-inline: auto;
+}
+main {
+  padding-bottom: var(--mz-space-24);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: inherit;
+  font: 560 16px/1 var(--mz-font-display);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+/* The approved Wings file, in whatever colour the words around it are. */
+.wings {
+  display: block;
+  flex: none;
+  width: 24px;
+  aspect-ratio: 340 / 241;
+  background: currentColor;
+  mask: url('../../source-pack/design-system-export/assets/wings.svg') center / contain no-repeat;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mz-text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+.quiet:hover {
+  color: var(--mz-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.notice {
+  padding: var(--mz-space-12) 0;
+  color: var(--mz-text-secondary);
+}
+.intro,
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--mz-space-5) var(--mz-space-8);
+}
+.intro {
+  padding: var(--mz-space-10) 0 var(--mz-space-8);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mz-space-2) var(--mz-space-3);
+}
+.actions [data-variant='tertiary'] {
+  min-height: 48px;
+  padding-inline: var(--mz-space-2);
+}
+
+.mz-control[data-variant='tertiary']:disabled {
+  color: var(--mz-disabled-text);
+  background: none;
+  border-color: transparent;
+  text-decoration: none;
+}
+
+/* Choices. One quiet strip, the picked one lifted out of it. */
+.looks,
+.segments {
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: var(--mz-radius-control);
+  background: var(--mz-colour-neutral-150);
+  scrollbar-width: none;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: var(--mz-space-2) 0;
+  background: var(--mz-canvas);
+}
+:is(.looks, .segments) button {
+  flex: none;
+  min-height: 42px;
+  padding: 0 var(--mz-space-4);
+  border: 0;
+  border-radius: 9px;
+  color: var(--mz-text-secondary);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color var(--mz-motion-fast) linear;
+}
+:is(.looks, .segments) button:hover {
+  color: var(--mz-text-primary);
+}
+:is(.looks, .segments) button[aria-pressed='true'] {
+  color: var(--mz-text-primary);
+  background: var(--mz-surface-base);
+  box-shadow: var(--mz-depth-contact);
+}
+:is(.looks, .segments) button:focus-visible {
+  outline-offset: -3px;
+}
+
+.shelf {
+  margin-top: var(--mz-space-10);
+}
+.shelf h2 {
+  margin-bottom: var(--mz-space-5);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--mz-space-6) var(--mz-space-4);
+}
+.tiles--products {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.tile {
+  display: block;
+  color: inherit;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.tile canvas {
+  width: 100%;
+  margin-bottom: 10px;
+  aspect-ratio: 1;
+  border-radius: var(--mz-radius-container);
+  background: var(--mz-colour-neutral-150);
+  transition: transform var(--mz-motion-default) var(--mz-motion-control-ease);
+}
+.tiles--products canvas {
+  border-radius: 20px;
+}
+[data-look='pattern'] .tile canvas {
+  aspect-ratio: 4 / 5;
+}
+.tile small {
+  margin-left: 6px;
+  color: var(--mz-text-muted);
+  font-size: 13px;
+}
+.tiles--products .tile {
+  font-size: 16px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover canvas {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .intro {
+    padding: var(--mz-space-6) 0 var(--mz-space-6);
+  }
+  .looks {
+    width: 100%;
+  }
+  .looks button {
+    flex: 1 0 auto;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mz-space-5) var(--mz-space-3);
+  }
+  .tiles--products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiles--products li:first-child {
+    grid-column: 1 / -1;
+  }
+}

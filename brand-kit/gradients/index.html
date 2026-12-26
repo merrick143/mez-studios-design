@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradients · Mez Systems</title>
+  <meta name="description" content="Every Mez gradient in one place. See them on cards and heroes, make a new one and get the files.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../releases/foundations/dist/index.css">
+  <link rel="stylesheet" href="./page/page.css">
+  <link rel="stylesheet" href="./page/editor.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to gradients</a>
+  <header class="top">
+    <a class="brand" href="../"><span class="wings" aria-hidden="true"></span>Mez Systems</a>
+    <a class="quiet" href="../gradient-library/">Original pictures</a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p class="notice" id="notice" role="status">Opening the gradients…</p>
+    <noscript><p class="notice">This page draws in your browser, so it needs JavaScript. The <a href="../gradient-library/">original pictures</a> open without it.</p></noscript>
+
+    <div id="library" hidden>
+      <div class="intro">
+        <h1 class="mz-type-display-section">Gradients</h1>
+        <div class="actions">
+          <button type="button" class="mz-control" data-variant="primary" id="start-new">Start a new one</button>
+          <label class="mz-control file" data-variant="secondary">Open a picture<input type="file" id="open-file" accept="image/*,.json,application/json"></label>
+        </div>
+      </div>
+      <div class="bar"><div class="looks" role="group" aria-label="Show every gradient as" id="looks"></div></div>
+      <section class="shelf" id="yours" hidden>
+        <h2 class="mz-type-heading-section">Yours</h2>
+        <ul class="tiles" data-tiles="yours"></ul>
+      </section>
+      <section class="shelf">
+        <h2 class="mz-type-heading-section">Products</h2>
+        <ul class="tiles tiles--products" data-tiles="products"></ul>
+      </section>
+      <section class="shelf">
+        <h2 class="mz-type-heading-section">Library</h2>
+        <ul class="tiles" data-tiles="library"></ul>
+      </section>
+    </div>
+
+    <div id="editor" hidden>
+      <a class="quiet back" href="#">All gradients</a>
+      <div class="heading">
+        <div class="title">
+          <h1 class="mz-type-display-title" id="title"></h1>
+          <input class="mz-type-display-title" id="name" type="text" maxlength="60" aria-label="Name" autocomplete="off" spellcheck="false" hidden>
+          <span class="id mz-type-technical" id="gradient-id"></span>
+        </div>
+        <div class="actions">
+          <button type="button" class="mz-control" data-variant="tertiary" id="remove" hidden aria-label="Remove this gradient">Remove</button>
+          <button type="button" class="mz-control" data-variant="tertiary" id="undo" disabled>Undo</button>
+          <button type="button" class="mz-control" data-variant="secondary" id="save" disabled>Save</button>
+          <button type="button" class="mz-control" data-variant="primary" id="get-files">Get the files</button>
+        </div>
+      </div>
+
+      <div class="bench">
+        <section class="raw" aria-label="The gradient">
+          <div class="frame" id="raw-frame">
+            <canvas id="raw" role="img"></canvas>
+            <img id="original" alt="" hidden>
+            <div id="dots" hidden></div>
+          </div>
+          <div class="segments" role="group" aria-label="Show" id="views">
+            <button type="button" data-view="picture" aria-pressed="true">Gradient</button>
+            <button type="button" data-view="shapes" aria-pressed="false">Shapes</button>
+            <button type="button" data-view="original" aria-pressed="false">Original</button>
+          </div>
+        </section>
+
+        <form class="panel" id="panel" aria-label="Adjust">
+          <div class="group">
+            <h2 class="mz-type-ui-control">Colours</h2>
+            <div class="swatches" id="swatches"></div>
+            <div class="hex"><label class="sr" for="hex">Colour code</label><input class="mz-field mz-type-technical" id="hex" type="text" maxlength="7" autocomplete="off" spellcheck="false"><button type="button" class="mz-control" data-variant="tertiary" id="drop-colour" aria-label="Remove this colour">Remove</button></div>
+          </div>
+          <div class="pair">
+            <button type="button" class="mz-control" data-variant="secondary" id="new-colours">New colours</button>
+            <button type="button" class="mz-control" data-variant="secondary" id="new-layout">New layout</button>
+          </div>
+          <div class="group" id="look">
+            <label class="slider">Softness<input type="range" id="softness" min="15" max="100" step="1"></label>
+            <label class="slider">Flow<input type="range" id="flow" min="0" max="100" step="1"></label>
+            <label class="slider">Clean blends<input type="range" id="clean" min="0" max="100" step="1"></label>
+            <label class="slider">Grain<input type="range" id="grain" min="0" max="100" step="1"></label>
+          </div>
+          <div class="group" id="shape" hidden>
+            <h2 class="mz-type-ui-control" id="shape-title"></h2>
+            <div class="swatches" id="shape-colours" role="group" aria-label="Shape colour"></div>
+            <label class="slider">Size<input type="range" id="shape-size" min="8" max="220" step="1"></label>
+            <label class="slider">Stretch<input type="range" id="shape-stretch" min="-100" max="100" step="1"></label>
+            <label class="slider">Turn<input type="range" id="shape-turn" min="-90" max="90" step="1"></label>
+            <label class="slider">Softness<input type="range" id="shape-soft" min="5" max="100" step="1"></label>
+            <div class="pair">
+              <button type="button" class="mz-control" data-variant="secondary" id="shape-front">To front</button>
+              <button type="button" class="mz-control" data-variant="secondary" id="shape-remove" aria-label="Remove this shape">Remove</button>
+            </div>
+            <button type="button" class="mz-control" data-variant="tertiary" id="shape-add">Start another shape</button>
+          </div>
+        </form>
+
+        <section class="phone" aria-label="Phone hero"><div class="cover cover--tall"><canvas id="tall"></canvas><div class="logo"><span class="wings" aria-hidden="true"></span>Mez Systems</div><div class="words"><b data-word="title"></b><span data-word="line"></span></div></div></section>
+
+        <section class="patterns" aria-label="Patterns">
+          <div class="cards" id="cards" role="group" aria-label="Pattern"></div>
+          <div class="under">
+            <div class="segments" role="group" aria-label="Pattern colours" id="sources" hidden>
+              <button type="button" data-source="website" aria-pressed="true">Website colours</button>
+              <button type="button" data-source="gradient" aria-pressed="false">Gradient colours</button>
+            </div>
+            <p class="mz-type-body-compact" id="readable" role="status"></p>
+          </div>
+        </section>
+
+        <section class="wide" aria-label="Wide hero"><div class="cover cover--wide"><canvas id="wide"></canvas><div class="logo"><span class="wings" aria-hidden="true"></span>Mez Systems</div><div class="words"><b data-word="title"></b><span data-word="line"></span></div></div></section>
+
+        <section class="icons" aria-label="Icon tiles">
+          <div class="cover icon"><canvas class="soft"></canvas><span class="wings" aria-hidden="true"></span></div>
+          <div class="cover icon"><canvas class="soft"></canvas><span class="wings" aria-hidden="true"></span></div>
+          <div class="cover icon"><canvas class="soft"></canvas><span class="wings" aria-hidden="true"></span></div>
+          <div class="cover icon"><canvas class="soft"></canvas><span class="wings" aria-hidden="true"></span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="files" aria-labelledby="files-title">
+    <div class="dialog-head"><h2 class="mz-type-heading-section" id="files-title">Get the files</h2><button type="button" class="mz-control" data-variant="tertiary" data-close>Close</button></div>
+    <section>
+      <h3 class="mz-type-ui-control">For the website</h3>
+      <ul class="file-list mz-type-technical" id="file-list"></ul>
+      <button type="button" class="mz-control" data-variant="primary" data-full id="get-website">Get the zip</button>
+    </section>
+    <form id="one-picture">
+      <h3 class="mz-type-ui-control">One picture</h3>
+      <div class="size-row">
+        <label class="mz-field-group"><span class="mz-field-label">Picture</span><select class="mz-field" id="picture-shape"><option value="raw">Gradient</option><option value="card">Card</option><option value="hero">Hero</option></select></label>
+        <label class="mz-field-group"><span class="mz-field-label">Wide</span><input class="mz-field" id="picture-width" type="number" inputmode="numeric" min="16" max="8000" value="2000" required></label>
+        <label class="mz-field-group"><span class="mz-field-label">High</span><input class="mz-field" id="picture-height" type="number" inputmode="numeric" min="16" max="8000" value="2000" required></label>
+      </div>
+      <button type="submit" class="mz-control" data-variant="secondary" data-full id="get-picture">Get the PNG</button>
+    </form>
+    <section>
+      <h3 class="mz-type-ui-control">Recipe</h3>
+      <button type="button" class="mz-control" data-variant="secondary" data-full id="copy-recipe">Copy the recipe</button>
+    </section>
+    <p class="mz-type-body-compact" id="files-status" role="status"></p>
+  </dialog>
+
+  <script type="module" src="./page/main.js"></script>
+</body>
+</html>
